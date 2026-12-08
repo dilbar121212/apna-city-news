@@ -39,6 +39,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
+html,body{overflow-x:clip}
 body{font-family:var(--font-body);background:var(--off-white);color:var(--gray-900);line-height:1.7;direction:rtl;text-align:right;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--font-urdu)}
 a{text-decoration:none;color:inherit;transition:color var(--transition)}
@@ -80,8 +81,8 @@ section{scroll-margin-top:90px}
 .btn-sm{padding:8px 16px;font-size:.875rem}
 .menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:11px;min-width:44px;min-height:44px;justify-content:center}
 .menu-toggle span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px;transition:var(--transition)}
-.mobile-menu{position:fixed;inset:0;background:var(--white);z-index:200;padding:24px;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto}
-.mobile-menu.open{transform:translateX(0)}
+.mobile-menu{position:fixed;inset:0;background:var(--white);z-index:200;padding:24px;transform:translateX(100%);transition:transform .3s ease,visibility 0s .3s;overflow-y:auto;visibility:hidden}
+.mobile-menu.open{transform:translateX(0);visibility:visible;transition:transform .3s ease}
 .mobile-menu-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
 .close-menu{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--gray-700);width:44px;height:44px}
 .mobile-nav{display:flex;flex-direction:column;gap:4px}
@@ -119,7 +120,7 @@ section{scroll-margin-top:90px}
 .hero-excerpt{font-size:1rem;color:var(--gray-500);margin-bottom:12px;line-height:1.6}
 .hero-side{display:flex;flex-direction:column;gap:16px}
 .hero-side .side-card{flex:1}
-.side-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--transition),box-shadow var(--transition);cursor:pointer}
+.side-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--transition),box-shadow var(--transition);cursor:pointer;min-width:0}
 .side-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 .side-card .side-link{display:flex;gap:14px;padding:14px;height:100%}
 .side-image{width:110px;height:90px;flex-shrink:0;border-radius:var(--radius-sm);overflow:hidden;background:var(--navy);display:grid;place-items:center;color:rgba(255,255,255,.4);font-family:var(--font-sans);font-weight:800;font-size:.8rem}
@@ -128,7 +129,9 @@ section{scroll-margin-top:90px}
 .side-content h3{font-size:1rem;font-weight:600;line-height:1.45;margin:6px 0;color:var(--gray-900)}
 .category-tag{display:inline-block;background:var(--primary);color:#fff;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:4px;line-height:1.4;align-self:flex-start}
 .category-tag.small{font-size:.75rem;padding:3px 9px}
-.meta{display:flex;align-items:center;gap:8px;font-size:.85rem;color:rgba(255,255,255,.75);font-family:var(--font-sans)}
+.meta{display:flex;align-items:center;gap:8px;font-size:.85rem;color:rgba(255,255,255,.75);font-family:var(--font-sans);flex-wrap:wrap;overflow-wrap:anywhere}
+.meta span{min-width:0;overflow-wrap:anywhere}
+.hero-grid>*,.news-grid>*{min-width:0}
 .meta.small{color:var(--gray-500);font-size:.85rem}
 .meta.dark{color:var(--gray-500)}
 
@@ -147,11 +150,11 @@ section{scroll-margin-top:90px}
 
 /* News Grid */
 .news-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.news-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--transition),box-shadow var(--transition);cursor:pointer;display:flex;flex-direction:column}
+.news-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--transition),box-shadow var(--transition);cursor:pointer;display:flex;flex-direction:column;min-width:0}
 .news-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .card-image{height:160px;overflow:hidden;background:var(--navy);display:grid;place-items:center;color:rgba(255,255,255,.4);font-family:var(--font-sans);font-weight:800;letter-spacing:1px}
 .card-image img,.card-image video,.card-image iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}
-.card-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.card-body{padding:18px;display:flex;flex-direction:column;flex:1;min-width:0}
 .card-body h3{font-size:1.05rem;font-weight:600;line-height:1.45;margin:8px 0 10px;color:var(--gray-900)}
 .card-body p{font-size:1rem;color:var(--gray-500);line-height:1.7;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
 .vid-badge{position:absolute;top:10px;right:10px;background:var(--primary);color:#fff;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px;z-index:2}
@@ -217,7 +220,7 @@ section{scroll-margin-top:90px}
 .footer-links h4,.footer-contact h4{color:#fff;font-size:1.05rem;margin-bottom:18px}
 .footer-links a{display:block;padding:8px 0;color:var(--gray-400);font-size:1rem;cursor:pointer}
 .footer-links a:hover{color:#fff}
-.footer-contact p{color:var(--gray-400);margin-bottom:16px;font-size:1rem}
+.footer-contact p{color:var(--gray-400);margin-bottom:16px;font-size:1rem;overflow-wrap:anywhere}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:.85rem;color:var(--gray-500)}
 
 /* ========== Article Modal ========== */
@@ -492,6 +495,7 @@ document.getElementById("citizenForm").addEventListener("submit",e=>{e.preventDe
 const CAT={local:"مقامی خبریں",civic:"عوامی مسائل",weather_traffic:"موسم و ٹریفک",sports_life:"کھیل اور لائف اسٹائل",world:"دنیا"};
 let allNews=[],activeCat="all",visibleCount=4,searchQuery="";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const srcName=u=>{if(!u)return u;try{if(/^https?:\/\//i.test(u))return new URL(u).hostname.replace(/^www\./,"")}catch(e){}return u};
 const dateFmt=s=>{try{return new Date(s).toLocaleDateString("ur-PK",{year:"numeric",month:"short",day:"numeric"})}catch{return ""}};
 const timeAgo=s=>{try{const d=(Date.now()-new Date(s).getTime())/1000;if(d<60)return "ابھی";if(d<3600)return Math.floor(d/60)+" منٹ پہلے";if(d<86400)return Math.floor(d/3600)+" گھنٹے پہلے";if(d<86400*7)return Math.floor(d/86400)+" دن پہلے";return dateFmt(s)}catch{return ""}};
 let hashOpened=false;const articleUrl=id=>location.origin+"/news/"+encodeURIComponent(id);
@@ -528,7 +532,7 @@ function closeAbout(){document.getElementById("aboutModal").classList.remove("sh
 document.getElementById("showAll").addEventListener("click",()=>setCat("all"));
 async function loadNews(){try{const r=await fetch("/api/public-news",{headers:{accept:"application/json"}});if(!r.ok)throw Error("API "+r.status);const j=await r.json();allNews=Array.isArray(j.news)?j.news:[];renderNews();if(!hashOpened){hashOpened=true;openFromHash()}}catch(e){document.getElementById("newsGrid").innerHTML='<div class="empty">خبریں عارضی طور پر دستیاب نہیں۔ براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔</div>';document.getElementById("heroLead").innerHTML='<div class="hero-content"><p class="loading-note">خبریں عارضی طور پر دستیاب نہیں۔</p></div>';document.getElementById("heroSide").innerHTML=""}}
 function shareRow(n){const bm=saved.has(n.id);return `<div class="share-row" onclick="event.stopPropagation()"><a class="share-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n.title+" "+articleUrl(n.id))}">WhatsApp</a><a class="share-btn fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl(n.id))}">Facebook</a><button class="share-btn" onclick="copyLink('${esc(n.id)}',this)">لنک کاپی کریں</button><button class="share-btn bm${bm?" on":""}" onclick="toggleBookmark('${esc(n.id)}',this)">${bm?"✓ محفوظ شدہ":"🔖 محفوظ کریں"}</button></div>`}
-function card(n){return `<article class="news-card${isMediaVideo(n)?" is-vid":""}" onclick="openArticle('${esc(n.id)}')"><div class="card-image">${mediaHtml(n)}${isMediaVideo(n)?'<span class="vid-badge">▶ ویڈیو</span>':""}</div><div class="card-body"><span class="category-tag small">${esc(CAT[n.category]||"خبر")}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||n.body||"")}</p><div class="meta small dark"><span>${esc(n.source||"نیوز ڈیسک")}</span><span>${timeAgo(n.createdAt)}</span></div>${shareRow(n)}</div></article>`}
+function card(n){return `<article class="news-card${isMediaVideo(n)?" is-vid":""}" onclick="openArticle('${esc(n.id)}')"><div class="card-image">${mediaHtml(n)}${isMediaVideo(n)?'<span class="vid-badge">▶ ویڈیو</span>':""}</div><div class="card-body"><span class="category-tag small">${esc(CAT[n.category]||"خبر")}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary||n.body||"")}</p><div class="meta small dark"><span>${esc(srcName(n.source)||"نیوز ڈیسک")}</span><span>${timeAgo(n.createdAt)}</span></div>${shareRow(n)}</div></article>`}
 function renderNews(){
   let list=activeCat==="saved"?allNews.filter(n=>saved.has(n.id)):allNews.filter(n=>activeCat==="all"||n.category===activeCat);
   if(searchQuery){const q=searchQuery.toLowerCase();list=list.filter(n=>(n.title+" "+(n.summary||"")+" "+(n.body||"")).toLowerCase().includes(q))}
@@ -540,9 +544,9 @@ function renderNews(){
   const br=allNews.filter(n=>n.breaking);const t=br.length?br.map(n=>n.title).join("  •  "):"اپنا سٹی نیوز — تازہ ترین خبریں";
   document.getElementById("tickerTrack").innerHTML=`<span>${esc(t)}</span><span>${esc(t)}</span>`;
   const featured=allNews.find(n=>n.featured)||allNews[0];
-  if(featured){document.getElementById("heroLead").innerHTML=`<div class="hero-image">${heroMediaHtml(featured)}</div><div class="hero-content"><span class="category-tag">${esc(CAT[featured.category]||"خبر")}</span><h1>${esc(featured.title)}</h1><p class="hero-excerpt">${esc(featured.summary||featured.body||"")}</p><div class="meta dark"><span>${dateFmt(featured.createdAt)}</span><span>•</span><span>${esc(featured.source||"اپنا سٹی نیوز")}</span></div></div>`;document.getElementById("heroLead").onclick=()=>openArticle(featured.id)}
+  if(featured){document.getElementById("heroLead").innerHTML=`<div class="hero-image">${heroMediaHtml(featured)}</div><div class="hero-content"><span class="category-tag">${esc(CAT[featured.category]||"خبر")}</span><h1>${esc(featured.title)}</h1><p class="hero-excerpt">${esc(featured.summary||featured.body||"")}</p><div class="meta dark"><span>${dateFmt(featured.createdAt)}</span><span>•</span><span>${esc(srcName(featured.source)||"اپنا سٹی نیوز")}</span></div></div>`;document.getElementById("heroLead").onclick=()=>openArticle(featured.id)}
   const side=allNews.filter(n=>n!==featured).slice(0,3);
-  document.getElementById("heroSide").innerHTML=side.map(n=>`<article class="side-card" onclick="openArticle('${esc(n.id)}')"><div class="side-link"><div class="side-image">${mediaHtml(n)}</div><div class="side-content"><span class="category-tag small">${esc(CAT[n.category]||"خبر")}</span><h3>${esc(n.title)}</h3><div class="meta small dark"><span>${timeAgo(n.createdAt)}</span><span>•</span><span>${esc(n.source||"نیوز ڈیسک")}</span></div></div></div></article>`).join("");
+  document.getElementById("heroSide").innerHTML=side.map(n=>`<article class="side-card" onclick="openArticle('${esc(n.id)}')"><div class="side-link"><div class="side-image">${mediaHtml(n)}</div><div class="side-content"><span class="category-tag small">${esc(CAT[n.category]||"خبر")}</span><h3>${esc(n.title)}</h3><div class="meta small dark"><span>${timeAgo(n.createdAt)}</span><span>•</span><span>${esc(srcName(n.source)||"نیوز ڈیسک")}</span></div></div></div></article>`).join("");
   renderVideos();
 }
 function renderVideos(){const vids=allNews.filter(isMediaVideo);const sec=document.getElementById("videos");if(!vids.length){sec.style.display="none";return}sec.style.display="";const f=vids[0];document.getElementById("vidFeature").innerHTML=`<a onclick="openArticle('${esc(f.id)}')"><div class="video-thumb">${mediaHtml(f)}<div class="play-btn">▶</div></div><h3>${esc(f.title)}</h3></a>`;document.getElementById("vidList").innerHTML=vids.slice(1,4).map(n=>`<article class="video-card"><a onclick="openArticle('${esc(n.id)}')"><div class="video-thumb small">${mediaHtml(n)}<div class="play-btn small">▶</div></div><h4>${esc(n.title)}</h4></a></article>`).join("")}
@@ -551,7 +555,7 @@ const paras=(n.body||n.summary||"").split(/\n+/).map(s=>s.trim()).filter(Boolean
 const bodyHtml=paras.length?paras.map(p=>`<p style="line-height:1.8;margin-bottom:14px">${esc(p)}</p>`).join(""):`<p style="line-height:1.8">${esc(n.body||n.summary||"")}</p>`;
 const rel=allNews.filter(x=>x.id!==id&&x.category===n.category).slice(0,3);const relAll=rel.length?rel:allNews.filter(x=>x.id!==id).slice(0,3);
 const relHtml=relAll.length?`<div class="related"><h3>متعلقہ خبریں</h3>${relAll.map(r=>`<div class="related-item" onclick="openArticle('${esc(r.id)}')"><div class="rel-thumb">${mediaHtml(r)}</div><h4>${esc(r.title)}</h4></div>`).join("")}</div>`:"";
-document.getElementById("articleDetail").innerHTML=`<span class="category-tag">${esc(CAT[n.category]||"خبر")}</span><h2>${esc(n.title)}</h2><div class="meta small dark" style="margin:8px 0"><span>${esc(n.source||"نیوز ڈیسک")}</span><span>•</span><span>${dateFmt(n.createdAt)} · ${timeAgo(n.createdAt)}</span></div>${n.image?`<div class="modal-media">${mediaHtml(n)}</div>`:""}${points.length>1?`<ul class="points">${points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}${bodyHtml}<div class="share-row"><span class="small">شیئر کریں:</span><a class="share-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n.title+" "+articleUrl(n.id))}">WhatsApp</a><a class="share-btn fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl(n.id))}">Facebook</a><a class="share-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(n.title)}&url=${encodeURIComponent(articleUrl(n.id))}">X</a><button class="share-btn" onclick="nativeShare('${esc(n.id)}')">شیئر کریں</button><button class="share-btn" onclick="copyLink('${esc(n.id)}',this)">لنک کاپی کریں</button><button class="share-btn bm${bm?" on":""}" onclick="toggleBookmark('${esc(n.id)}',this)">${bm?"✓ محفوظ شدہ":"🔖 محفوظ کریں"}</button></div>${relHtml}<p class="small" style="margin-top:14px">اپنا سٹی نیوز — خبر کی اشاعت ادارتی پالیسی کے مطابق</p>`;document.getElementById("articleModal").classList.add("show");document.body.style.overflow="hidden";try{history.replaceState(null,"","#article-"+encodeURIComponent(n.id))}catch(e){}}
+document.getElementById("articleDetail").innerHTML=`<span class="category-tag">${esc(CAT[n.category]||"خبر")}</span><h2>${esc(n.title)}</h2><div class="meta small dark" style="margin:8px 0"><span>${esc(srcName(n.source)||"نیوز ڈیسک")}</span><span>•</span><span>${dateFmt(n.createdAt)} · ${timeAgo(n.createdAt)}</span></div>${n.image?`<div class="modal-media">${mediaHtml(n)}</div>`:""}${points.length>1?`<ul class="points">${points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}${bodyHtml}<div class="share-row"><span class="small">شیئر کریں:</span><a class="share-btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(n.title+" "+articleUrl(n.id))}">WhatsApp</a><a class="share-btn fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(articleUrl(n.id))}">Facebook</a><a class="share-btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(n.title)}&url=${encodeURIComponent(articleUrl(n.id))}">X</a><button class="share-btn" onclick="nativeShare('${esc(n.id)}')">شیئر کریں</button><button class="share-btn" onclick="copyLink('${esc(n.id)}',this)">لنک کاپی کریں</button><button class="share-btn bm${bm?" on":""}" onclick="toggleBookmark('${esc(n.id)}',this)">${bm?"✓ محفوظ شدہ":"🔖 محفوظ کریں"}</button></div>${relHtml}<p class="small" style="margin-top:14px">اپنا سٹی نیوز — خبر کی اشاعت ادارتی پالیسی کے مطابق</p>`;document.getElementById("articleModal").classList.add("show");document.body.style.overflow="hidden";try{history.replaceState(null,"","#article-"+encodeURIComponent(n.id))}catch(e){}}
 function closeArticle(){document.getElementById("articleModal").classList.remove("show");document.body.style.overflow="";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 document.getElementById("dateLine").textContent=new Date().toLocaleDateString("ur-PK",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 loadNews();setInterval(loadNews,60000);
